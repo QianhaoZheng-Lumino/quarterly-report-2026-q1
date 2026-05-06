@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据组 2026 年 1-4 月工作报告</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.7;
+            color: var(--gray-800);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .navbar-brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 8px;
+            list-style: none;
+        }
+
+        .navbar-menu li {
+            position: relative;
+        }
+
+        .navbar-menu a {
+            display: block;
+            padding: 10px 18px;
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .navbar-menu a:hover,
+        .navbar-menu a.active {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            color: var(--primary);
+        }
+
+        .navbar-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .navbar-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .navbar-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--gray-700);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.95) 0%, rgba(124, 58, 237, 0.95) 100%);
+            color: white;
+            padding: 160px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 50px 50px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease-out;
+            line-height: 1.2;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero .meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.15);
+            padding: 12px 24px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            font-size: 0.95rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            background: var(--gray-50);
+            padding: 80px 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 100px;
+            scroll-margin-top: 100px;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        section h3 {
+            font-size: 1.75rem;
+            color: var(--gray-800);
+            margin: 50px 0 25px;
+            padding-left: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        section h4 {
+            font-size: 1.25rem;
+            color: var(--gray-700);
+            margin: 30px 0 15px;
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card h4 {
+            font-size: 1.3rem;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .card p {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 35px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translate(-30%, -30%) rotate(0deg); }
+            100% { transform: translate(30%, 30%) rotate(360deg); }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(37, 99, 235, 0.4);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--gray-200);
+            color: var(--gray-700);
+        }
+
+        tr:hover {
+            background: var(--gray-50);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Links */
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+        }
+
+        .link-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-top: 15px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .link-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+            text-decoration: none;
+            color: white;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tag-primary { background: #dbeafe; color: var(--primary); }
+        .tag-success { background: #d1fae5; color: var(--success); }
+        .tag-warning { background: #fef3c7; color: var(--warning); }
+        .tag-danger { background: #fee2e2; color: var(--danger); }
+
+        /* Images */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .image-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .image-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-card .caption {
+            padding: 20px;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Image Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: 300;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Lists */
+        ul, ol {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 12px 0;
+            color: var(--gray-700);
+            position: relative;
+        }
+
+        li::marker {
+            color: var(--primary);
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin: 40px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .toc h3 {
+            margin-top: 0;
+            border: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .toc-list li {
+            margin: 0;
+        }
+
+        .toc-list a {
+            color: var(--gray-700);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            background: var(--gray-50);
+        }
+
+        .toc-list a:hover {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            color: var(--primary);
+            transform: translateX(5px);
+            text-decoration: none;
+        }
+
+        .toc-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-900);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.85;
+            margin: 10px 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.5);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gray-200);
+            z-index: 998;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .navbar-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .navbar-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .navbar-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .toc-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero .meta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero .meta-item {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Code blocks */
+        code {
+            background: var(--gray-100);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+            color: var(--primary);
+        }
+
+        /* Section divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gray-300), transparent);
+            margin: 60px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-content">
+            <div class="navbar-brand">📊 数据组季报</div>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="#overview" class="nav-link">概览</a></li>
+                <li><a href="#dashboard" class="nav-link">看板</a></li>
+                <li><a href="#infrastructure" class="nav-link">基建</a></li>
+                <li><a href="#analysis" class="nav-link">分析</a></li>
+                <li><a href="#automation" class="nav-link">智能体</a></li>
+                <li><a href="#todo" class="nav-link">规划</a></li>
+                <li><a href="#summary" class="nav-link">总结</a></li>
+            </ul>
+            <div class="navbar-toggle" id="navbarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>数据组 2026 年 1-4 月工作报告</h1>
+            <p class="subtitle">从看板体系到智能体应用，全面升级数据能力</p>
+            <div class="meta">
+                <div class="meta-item">
+                    <span>📅</span>
+                    <span>2026 年 1 月 1 日 - 4 月 27 日</span>
+                </div>
+                <div class="meta-item">
+                    <span>📝</span>
+                    <span>撰写日期：2026 年 4 月 29 日</span>
+                </div>
+                <div class="meta-item">
+                    <span>👥</span>
+                    <span>汇报对象：数据组团队及管理层</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Table of Contents -->
+            <nav class="toc">
+                <h3>📑 目录导航</h3>
+                <ul class="toc-list">
+                    <li><a href="#overview"><span class="toc-number">1</span> 季度概览</a></li>
+                    <li><a href="#dashboard"><span class="toc-number">2</span> 看板体系搭建</a></li>
+                    <li><a href="#infrastructure"><span class="toc-number">3</span> 数据基础设施建设</a></li>
+                    <li><a href="#analysis"><span class="toc-number">4</span> 业务分析与洞察</a></li>
+                    <li><a href="#automation"><span class="toc-number">5</span> 自动化与智能体项目</a></li>
+                    <li><a href="#todo"><span class="toc-number">6</span> 待办事项与后续规划</a></li>
+                    <li><a href="#summary"><span class="toc-number">7</span> 总结与展望</a></li>
+                </ul>
+            </nav>
+
+            <!-- Section 1: Overview -->
+            <section id="overview">
+                <h2>一、季度概览</h2>
+                
+                <h3>1.1 核心工作主题</h3>
+                <p>2026 年 1-4 月，数据组聚焦三大核心方向：</p>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-icon">📊</span>
+                        <h4>看板体系升级</h4>
+                        <p>完成 15+ 个看板搭建，构建分层分权的可视化体系，支撑日常监控与业务分析。</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🗄️</span>
+                        <h4>数据基建完善</h4>
+                        <p>推进 10+ 项数据落库工程（SS 限流、Agoda 静态推送、OSS 推送、Wolf 配置等），打通 Maxcompute→Hologres→BI 工具全链路。</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🤖</span>
+                        <h4>自动化与智能化</h4>
+                        <p>落地旅游科技晨报、LinkedIn 日报、数据需求提醒等 4 个智能体应用，每日自动执行。</p>
+                    </div>
+                </div>
+
+                <h3>1.2 关键成果速览</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">新建看板</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">数据落库项</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">智能体应用</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2203</div>
+                        <div class="stat-label">知识库字段</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Section 2: Dashboard System -->
+            <section id="dashboard">
+                <h2>二、看板体系搭建</h2>
+
+                <h3>2.1 监控类看板</h3>
+
+                <div class="image-gallery" style="grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));">
+                    <div class="image-card">
+                        <img src="images/01-ss-ratelimit.jpg" alt="SS RateLimit 看板">
+                        <div class="caption">
+                            <strong>SS RateLimit 看板</strong><br>
+                            客户维度展示 SS 总请求数、通过请求数、通过率，支持供应商维度下钻，色标预警（通过率>70% 蓝色，<70% 红色）<br>
+                            <a href="https://console.volcengine.com/bi/datawind/pages/dashboard/10716116" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/02-agoda-crawler.png" alt="Agoda 爬虫看板">
+                        <div class="caption">
+                            <strong>Agoda 爬虫看板</strong><br>
+                            监控 Top2000 热销酒店在 Agoda 前端露出情况，Dida 铁盘酒店房型/RP 露出漏斗，异常值识别<br>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/03-matching-review.jpg" alt="匹配复核看板">
+                        <div class="caption">
+                            <strong>匹配复核看板</strong><br>
+                            支持 clientid + 酒店维度匹配查询，流量漏斗图展示查价请求→有价→验价→订单全链路<br>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/04-supply-channel-impact.jpg" alt="供渠操作影响看板">
+                        <div class="caption">
+                            <strong>供渠操作影响看板</strong><br>
+                            对比操作前后产量变化，支持多维度下钻（客户/供应商/时间）<br>
+                            <a href="https://bi.aliyuncs.com/token3rd/dashboard/view/pc.htm?pageId=67502a14-126e-4c40-87d7-977ab54cc43d" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/05-supplier-unique.jpg" alt="供应商 Unique 资源看板">
+                        <div class="caption">
+                            <strong>供应商 Unique 资源看板</strong><br>
+                            识别供应商在特定酒店/酒店集团的资源优势，Top1 vs Top2 订单量比例分析<br>
+                            <a href="https://bi.aliyun.com/dashboard/view/pc.htm?pageId=df5defd0-a00f-4ba9-a67f-66b41a59a8fb" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/06-snaptravel-mrm.jpg" alt="SnapTravel MRM 优化看板">
+                        <div class="caption">
+                            <strong>SnapTravel MRM 优化看板</strong><br>
+                            Chain 维度 + Supplier 维度数据，新增 SnapTravel 两个账号，LT Range 分析<br>
+                            <a href="https://bi.aliyun.com/dashboard/view/pc.htm?pageId=13e3f320-d23c-4cd5-ac9a-552a0d76a429" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>2.2 业务分析看板</h3>
+                
+                <div class="image-gallery" style="grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));">
+                    <div class="image-card">
+                        <img src="images/07-kpi-breakdown.png" alt="指标拆解看板">
+                        <div class="caption">
+                            <strong>指标拆解看板</strong><br>
+                            GMV 指标拆解（TTV、GP、GP Ratio），SS 限流模块，OSS 推送数据整合<br>
+                            <a href="https://bi.aliyun.com/dashboard/view/pc.htm?pageId=c118e000-0452-4f50-875b-54854f52d114" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/08-multi-dimension.jpg" alt="多维度产量追踪看板">
+                        <div class="caption">
+                            <strong>多维度产量追踪看板</strong><br>
+                            Checkout 趋势、Creation 当月订当月住、KPI 年度拆分（2026 vs 2025）<br>
+                            <a href="https://bi.aliyun.com/dashboard/view/pc.htm?pageId=90e64297-1fc3-4c5e-9b48-4de832b0aae4" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/09-cross-sales.jpg" alt="互售客户产量看板">
+                        <div class="caption">
+                            <strong>互售客户产量看板</strong><br>
+                            Client 侧展示互售客户作为采购方的产量（行权限控制），Supplier 侧展示全部产量<br>
+                            <a href="https://bi.aliyun.com/workspace/dashboard?workspaceId=f20af37e-8724-4795-8d26-00b8de112cfa" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/10-hb-matching.jpg" alt="HB 匹配转化看板">
+                        <div class="caption">
+                            <strong>HB 匹配转化/配货分析看板</strong><br>
+                            渠道匹配转化漏斗、供应商配货分析、国家维度详情<br>
+                            <a href="https://bi.aliyuncs.com/token3rd/dashboard/view/pc.htm?pageId=66dedc82-61e7-4062-bcf2-1f472bb85bfa" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/11-agoda-bh.jpg" alt="Agoda BH Data Insight">
+                        <div class="caption">
+                            <strong>Agoda BH Data Insight</strong><br>
+                            过去 14 天酒店维度命中 BH 3% 情况，支持导出 Excel 用于后续操作<br>
+                            <a href="https://console.volcengine.com/bi/datawind/pages/dashboard/10372025" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/12-min-price-top3.jpg" alt="有产酒店未来 3 天供应商最低报价 Top3">
+                        <div class="caption">
+                            <strong>有产酒店未来 3 天供应商最低报价 Top3</strong><br>
+                            供应商最低价 Top1/Top2/Top3价差分布，支持多供应商价格对比<br>
+                            <a href="https://bi.aliyun.com/dashboard/view/pc.htm?pageId=0eb64ce8-0f5a-460f-b4b9-061f5b9b4082" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="images/13-channel-matching.jpg" alt="渠道匹配自测看板">
+                        <div class="caption">
+                            <strong>渠道匹配自测看板</strong><br>
+                            客户维度酒店匹配/搜索/有产情况，匹配明细查询<br>
+                            <a href="https://bi.aliyuncs.com/token3rd/dashboard/view/pc.htm?pageId=eeb6ef6d-5e47-4103-a21d-9a019118b487" target="_blank" style="color: var(--primary); font-weight: 600; margin-top: 10px; display: inline-block;">查看看板 →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>2.3 Quick BI 迁移看板清单</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 80px;">#</th>
+                                <th>看板名称</th>
+                                <th>用途</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><strong>Production Analysis</strong></td>
+                                <td>产量综合分析</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><strong>供应商技术指标看板</strong></td>
+                                <td>供应商技术表现监控</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><strong>Client Booking Rank</strong></td>
+                                <td>客户订单排名</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td><strong>小数可定</strong></td>
+                                <td>特定业务监控</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td><strong>自定义维度产量趋势追踪</strong></td>
+                                <td>灵活维度产量追踪</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td><strong>Monthly/Weekly Production</strong></td>
+                                <td>销售团队周报/月报</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td><strong>Channel Hotel Mapping</strong></td>
+                                <td>渠道酒店匹配（销售专用）</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td><strong>Client Multi-Dimension Accuracy</strong></td>
+                                <td>客户多维度准确率</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td><strong>Bottom Configuration</strong></td>
+                                <td>底层配置监控</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td><strong>供应商酒店产量/准确率/有价天数</strong></td>
+                                <td>供应商综合表现</td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td><strong>Client QPS</strong></td>
+                                <td>客户查询性能监控</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Section 3: Infrastructure -->
+            <section id="infrastructure">
+                <h2>三、数据基础设施建设</h2>
+
+                <h3>3.1 数据落库与同步工程</h3>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="tag tag-success">✅ 已完成</span>
+                        <h4>SS 限流数据落库</h4>
+                        <p>链路：Maxcompute → Hologres → Datawind</p>
+                        <p>表名：<code>ss_ratelimit_daily</code></p>
+                        <p>更新频率：T-1，生命周期：过去 30 天</p>
+                    </div>
+                    <div class="card">
+                        <span class="tag tag-success">✅ 已完成</span>
+                        <h4>Agoda 静态推送数据落库</h4>
+                        <p>同步表：渠道酒店静态推送记录、渠道房型静态推送记录</p>
+                        <p>业务场景：监控 Max Occupancy 补齐收益、追溯推送失败原因</p>
+                    </div>
+                    <div class="card">
+                        <span class="tag tag-success">✅ 已完成</span>
+                        <h4>OSS 推送数据落库</h4>
+                        <p>链路：Polar → Hologres</p>
+                        <p>同步表：OSS 静态数据版本、规则版本、酒店静态映射关系</p>
+                    </div>
+                    <div class="card">
+                        <span class="tag tag-warning">🔄 进行中</span>
+                        <h4>Wolf 配置落库</h4>
+                        <p>6 项关键配置：币种设置、供应商加白、只报含早、高价值房型、多酒店搜索、取消政策早餐报价</p>
+                        <p>实现方式：日志形式同步到 Holo，支持时间追溯</p>
+                    </div>
+                </div>
+
+                <h3>3.2 数据字典与知识库</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>📚 数仓知识库 JSON 文件</h4>
+                        <p><strong>规模</strong>: 121 张表、2203 个字段，完整血缘关系</p>
+                        <p><strong>使用场景</strong>: 智能体问答、团队自助查询、SQL 生成</p>
+                        <div style="margin-top: 15px;">
+                            <span class="tag tag-primary">Hologres</span>
+                            <span class="tag tag-primary">MaxCompute</span>
+                            <span class="tag tag-primary">血缘追溯</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h4>📖 Quick BI 使用教程</h4>
+                        <p><strong>文档链接</strong>: <a href="https://www.feishu.cn/docx/LaBLw2W9pi6u4xkSxYpcE5xbnad" target="_blank">Overseas API Quick BI 使用教程</a></p>
+                        <p><strong>思维导图</strong>: <a href="https://www.feishu.cn/mindnote/XqMsbwFYwm6i3MnjHZMcZaIDnJe" target="_blank">XqMsbwFYwm6i3MnjHZMcZaIDnJe</a></p>
+                        <p><strong>内容覆盖</strong>: RAM 账号申请、Quick BI 账号申请、用户组创建、Tag 行权限配置、看板使用教程</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Section 4: Business Analysis -->
+            <section id="analysis">
+                <h2>四、业务分析与洞察</h2>
+
+                <h3>4.1 价格与准确率分析</h3>
+                
+                <div class="card">
+                    <h4>Yandex 新增酒店加价问题复盘</h4>
+                    <p><strong>背景</strong>: 11 月新增 1064 家酒店，尝试加价策略提升利润率</p>
+                    <p><strong>结论</strong>: 加价策略导致 86-88% 的 TTV 损失，虽然 KPIGPR 提升，但总体利润下降</p>
+                    <p><strong>后续行动</strong>: 重新评估加价策略，优先保产量</p>
+                </div>
+
+                <h3>4.2 促销与产量分析</h3>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>Check24 促销复盘（2.1-2.10）</h4>
+                        <p><strong>订单增长</strong>: +51.05%（12 月促销：+98.15%）</p>
+                        <p><strong>GP Ratio 变化</strong>: <span style="color: var(--success); font-weight: 600;">+0.06%</span>（12 月促销：-0.48%）</p>
+                        <p><strong>结论</strong>: 本次促销实现产量、GP、GP Ratio 三重提升，利润率表现优于 12 月活动</p>
+                    </div>
+                    <div class="card">
+                        <h4>Agoda 新房型产量分析</h4>
+                        <p><strong>背景</strong>: 房型静态 Max Occupancy 补齐后，大量新房型成功推送</p>
+                        <p><strong>增产效果</strong>:</p>
+                        <ul>
+                            <li>AgodaEBK: +11.36% BKs, +14.05% TTV</li>
+                            <li>AgodaUK: +23.19% BKs, +25.22% TTV</li>
+                            <li>DidaOpaq: +22.44% BKs, +21.93% TTV</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>4.3 市场与风险洞察</h3>
+
+                <div class="card">
+                    <h4>⚠️ 战争对中东市场影响分析</h4>
+                    <p><strong>事件</strong>: 2026 年 3 月 1 日中东冲突爆发</p>
+                    <p><strong>影响评估</strong>:</p>
+                    <ul>
+                        <li>预定维度：取消前日均损失 150w，下降 32%</li>
+                        <li>取消率：冲突开始后订单取消率增长 115%</li>
+                        <li>TTV 预测：3 月离店 TTV 预计下降 21%，约 1700w</li>
+                    </ul>
+                    <p><strong>业务建议</strong>: 调整中东市场策略，短期降低预期，关注冲突进展</p>
+                </div>
+
+                <h3>4.4 项目复盘</h3>
+
+                <div class="card">
+                    <h4>SnapTravel MRM 邮箱切 API 复盘</h4>
+                    <p><strong>切换验证</strong>（4.1-4.18）: API MRM 订单数 16666，Email MRM 订单数 16658，重合度 99.95%</p>
+                    <p><strong>切换时间</strong>:</p>
+                    <ul>
+                        <li>SnapTravelCUG: 4.22 10:00</li>
+                        <li>SuperPlus: 4.23 10:33</li>
+                        <li>SnapTravelRS/2B: 4.24 14:16</li>
+                    </ul>
+                    <p><strong>结论</strong>: API 方式更稳定，数据一致性高，切换成功</p>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Section 5: Automation -->
+            <section id="automation">
+                <h2>五、自动化与智能体项目</h2>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-icon">📰</span>
+                        <h4>旅游科技晨报自动化</h4>
+                        <p>自动抓取 Skift、PhocusWire、Web in Travel、TravelDaily 四大媒体，每日 7:30 自动执行，筛选 8-15 条高价值新闻，标注重要性星级。</p>
+                        <p><strong>业务价值</strong>: 每日节省人工 1-2 小时</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">💼</span>
+                        <h4>LinkedIn 日报自动化</h4>
+                        <p>监测 11 家旅游科技公司（Agoda、Expedia、Trip.com 等），收集公司动态 + 职位分布，每日 9:30 自动推送。</p>
+                        <p><strong>业务价值</strong>: 实时掌握竞争对手动态</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">⚠️</span>
+                        <h4>数据需求提醒智能体</h4>
+                        <p>自动监控"数据需求收集"多维表格，筛选过去 14 天未完成需求，每周五 10:00 群聊 + 私信提醒。</p>
+                        <p><strong>业务价值</strong>: 避免需求逾期，提升响应效率</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🔍</span>
+                        <h4>目的地模糊匹配工具</h4>
+                        <p>解决客户提供的国家/城市名称与 Dida 数据库不一致问题，支持精确匹配 + 模糊算法（80% 相似度）。</p>
+                        <p><strong>业务价值</strong>: 匹配时间从小时级降至分钟级</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">📊</span>
+                        <h4>异动归因智能体优化</h4>
+                        <p>新增产量归因（Nationality 维度）、请求归因（DidaBiz/DidaBase/SS 三层）、配置规则变化拆解。</p>
+                        <p><strong>业务价值</strong>: 快速定位产量波动根因</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🤖</span>
+                        <h4>数仓知识库智能体</h4>
+                        <p>121 张表、2203 个字段完整知识库，支持表结构查询、血缘追溯、SQL 脚本推荐。</p>
+                        <p><strong>后续规划</strong>: 连接 Quick BI，支持简单取数自动化</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Section 6: TODO -->
+            <section id="todo">
+                <h2>六、待办事项与后续规划</h2>
+
+                <h3>6.1 未完成事项</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>事项</th>
+                                <th>优先级</th>
+                                <th>当前状态</th>
+                                <th>后续计划</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>指标拆解看板优化</strong></td>
+                                <td><span class="tag tag-danger">P0</span></td>
+                                <td>用户反馈表收集中</td>
+                                <td>根据反馈持续迭代</td>
+                            </tr>
+                            <tr>
+                                <td><strong>QBI 迁移收尾</strong></td>
+                                <td><span class="tag tag-danger">P0</span></td>
+                                <td>已完成 11 个看板</td>
+                                <td>优先高使用率看板</td>
+                            </tr>
+                            <tr>
+                                <td><strong>调价自动化流程</strong></td>
+                                <td><span class="tag tag-warning">P1</span></td>
+                                <td>方案设计阶段</td>
+                                <td>圈货 + 调价 + 复盘全流程自动化</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wolf 配置落库</strong></td>
+                                <td><span class="tag tag-warning">P1</span></td>
+                                <td>需求评审中</td>
+                                <td>6 项关键配置日志化</td>
+                            </tr>
+                            <tr>
+                                <td><strong>渠道技术平台字段同步</strong></td>
+                                <td><span class="tag tag-primary">P2</span></td>
+                                <td>产研排期中</td>
+                                <td>待凡哥同步至 Holo</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>6.2 后续方向建议</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>🗄️ 数据基建收尾</h4>
+                        <ul>
+                            <li>OSS 数据整合进"指标拆解看板"</li>
+                            <li>Wolf 配置追溯：实现配置变更历史查询</li>
+                            <li>数据质量监控：建立告警机制</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>📊 看板普及与培训</h4>
+                        <ul>
+                            <li>QBI 使用教程推广：组织培训会议</li>
+                            <li>运营创建看板权限：为高级运营开放</li>
+                            <li>最佳实践沉淀：建立模板库</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>🤖 智能体深化应用</h4>
+                        <ul>
+                            <li>连接 Quick BI API，间接查询生产数据</li>
+                            <li>指标体系喂入：GMV 拆解、KPI 定义</li>
+                            <li>简单取数自动化：释放人力</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Section 7: Summary -->
+            <section id="summary">
+                <h2>七、总结与展望</h2>
+
+                <h3>7.1 2026 年 1-4 月核心成果</h3>
+                <div class="stats-grid">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">看板从 0 到 1</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">数据落库工程</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">智能体上线</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
+                        <div class="stat-number">2203</div>
+                        <div class="stat-label">知识库字段</div>
+                    </div>
+                </div>
+
+                <h3>7.2 下半年重点方向</h3>
+                <div class="card-grid">
+                    <div class="card">
+                        <span class="card-icon">1️⃣</span>
+                        <h4>数据基建完善</h4>
+                        <p>完成 Wolf 配置落库、渠道技术平台字段同步</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">2️⃣</span>
+                        <h4>看板迁移收尾</h4>
+                        <p>完成高使用率看板迁移，建立模板库</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">3️⃣</span>
+                        <h4>智能体深化</h4>
+                        <p>连接 Quick BI、支持简单取数自动化</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">4️⃣</span>
+                        <h4>方法论沉淀</h4>
+                        <p>形成掉产归因、促销复盘等标准化流程</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>数据组 2026 年 1-4 月工作报告</strong></p>
+            <p>最后更新：2026 年 4 月 29 日 | 文档维护：数据组</p>
+            <p style="margin-top: 20px; opacity: 0.6; font-size: 0.9rem;">
+                如有疑问或需要进一步分析，欢迎随时沟通！
+            </p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop" title="返回顶部">↑</div>
+
+    <!-- Image Modal -->
+    <div class="modal" id="imageModal">
+        <span class="modal-close" id="modalClose">&times;</span>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="放大图片">
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const navbarToggle = document.getElementById('navbarToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+        navbarToggle.addEventListener('click', () => {
+            navbarMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navbarMenu.classList.remove('active');
+            });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id], header[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Progress bar
+        const progressFill = document.getElementById('progressFill');
+        window.addEventListener('scroll', () => {
+            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / windowHeight) * 100;
+            progressFill.style.width = scrolled + '%';
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        });
+
+        document.querySelectorAll('section, .card, .stat-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Image modal functionality
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalClose = document.getElementById('modalClose');
+
+        // Add click event to all images in image-gallery
+        document.querySelectorAll('.image-card img').forEach(img => {
+            img.parentElement.addEventListener('click', () => {
+                modal.classList.add('active');
+                modalImage.src = img.src;
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Animate stats on scroll
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const text = target.textContent;
+                    // Add animation class or effect here if needed
+                    statObserver.unobserve(target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNumbers.forEach(stat => statObserver.observe(stat));
+    </script>
+</body>
+</html>
